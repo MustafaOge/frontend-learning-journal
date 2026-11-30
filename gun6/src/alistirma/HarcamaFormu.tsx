@@ -86,12 +86,9 @@ export default function HarcamaFormu({ onEkle }: HarcamaFormuProps) {
           <option key={k} value={k}>
             {k}
           </option>
-
         ))}
-
       </select>
       <button disabled={eklenemez} onClick={ekle} >Ekle</button>
-
     </div>
   );
 }

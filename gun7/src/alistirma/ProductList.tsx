@@ -1,0 +1,30 @@
+// Gün 5'teki çözümün. Bugün bu dosyada görev yok.
+
+import ProductCard from "./ProductCard";
+import type { Urun } from "./urunler";
+
+interface ProductListProps {
+  urunler: Urun[];
+  onSepeteEkle: (sepetUrun: Urun) => void;
+}
+
+export default function ProductList({ urunler, onSepeteEkle }: ProductListProps) {
+  if (urunler.length === 0) {
+    return <p>Gösterilecek ürün yok.</p>;
+  }
+  const toplamUrun = urunler.length;
+  const tukenenSayisi = urunler.filter((u) => u.stok < 1).length;
+
+  return (
+    <>
+      <p>
+        {toplamUrun} ürün, {tukenenSayisi} tanesi tükendi
+      </p>
+      <div className="urun-listesi">
+        {urunler.map((urun) => (
+          <ProductCard key={urun.id} urun={urun} onSepeteEkle={onSepeteEkle} />
+        ))}
+      </div>
+    </>
+  );
+}
