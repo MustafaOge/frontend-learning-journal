@@ -1,14 +1,17 @@
 // Gün 5'teki çözümün. Bugün bu dosyada görev yok.
 
 import ProductCard from "./ProductCard";
+import type { SepetKalemi } from "./sepet";
 import type { Urun } from "./urunler";
 
 interface ProductListProps {
   urunler: Urun[];
   onSepeteEkle: (sepetUrun: Urun) => void;
+  sepettekiUrunler: SepetKalemi[];
 }
 
-export default function ProductList({ urunler, onSepeteEkle }: ProductListProps) {
+
+export default function ProductList({ urunler, onSepeteEkle, sepettekiUrunler }: ProductListProps) {
   if (urunler.length === 0) {
     return <p>Gösterilecek ürün yok.</p>;
   }
@@ -22,7 +25,14 @@ export default function ProductList({ urunler, onSepeteEkle }: ProductListProps)
       </p>
       <div className="urun-listesi">
         {urunler.map((urun) => (
-          <ProductCard key={urun.id} urun={urun} onSepeteEkle={onSepeteEkle} />
+          <ProductCard
+            key={urun.id}
+            urun={urun}
+            onSepeteEkle={onSepeteEkle}
+            sepettekiAdet={
+              sepettekiUrunler.find((u) => u.urunId === urun.id)?.adet ?? 0
+            }
+          />
         ))}
       </div>
     </>

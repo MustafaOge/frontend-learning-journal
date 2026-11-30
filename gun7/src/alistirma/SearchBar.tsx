@@ -10,7 +10,7 @@
 // Soru: Dün Harcama formunda input'ların state'i formun İÇİNDE kaldı.
 // Burada arama state'i neden SearchBar'da değil, Magaza'da duruyor?
 // (İpucu: Arama metnini SearchBar'dan başka kim kullanıyor?)
-// Cevap:
+// Cevap:  aranan ve bulunanlarda kullandığı için orda tanımladık. 
 
 export interface SearchBarProps {
   arama: string;

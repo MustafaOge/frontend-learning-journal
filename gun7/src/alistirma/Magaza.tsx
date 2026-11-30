@@ -17,6 +17,8 @@ import { useState } from "react";
 import ProductList from "./ProductList";
 import { urunler, type Urun } from "./urunler";
 import type { SepetKalemi } from "./sepet";
+import SearchBar from "./SearchBar";
+import Cart from "./Cart";
 
 // GÖREV 3: Sepetten çıkarma
 //   1. Cart'taki her kalemin yanına bir "−" butonu ekle.
@@ -49,53 +51,24 @@ export default function Magaza() {
     });
   }
 
+  function sepettenCikar(urunId: number) {
+    setSepet((oncekiSepet) => {
+      return oncekiSepet.map((kalem) =>
+        kalem.urunId === urunId ? { ...kalem, adet: kalem.adet - 1 } : kalem
+      ).filter((s) => s.adet > 0);
+    });
+  }
+
+
   // Hesaplanan değerler (state değil)
   const aranan = arama.trim().toLocaleLowerCase("tr-TR");
   const bulunanlar = urunler.filter((u) => u.ad.toLocaleLowerCase("tr-TR").includes(aranan));
 
-  const toplamAdet = sepet.reduce((toplam, kalem) => toplam + kalem.adet, 0);
-  const toplamFiyat = sepet.reduce((toplam, kalem) => {
-    const urun = urunler.find((u) => u.id === kalem.urunId);
-    return urun ? toplam + urun.fiyat * kalem.adet : toplam;
-  }, 0);
-
   return (
     <>
-      <div className="sepet">
-        <strong>Sepet</strong>
-        {sepet.length === 0 ? (
-          <p>Sepetin boş.</p>
-        ) : (
-          <>
-            <ul>
-              {sepet.map((kalem) => {
-                const urun = urunler.find((u) => u.id === kalem.urunId);
-                if (!urun) return null;
-
-                const araToplam = urun.fiyat * kalem.adet;
-                return (
-                  <li key={kalem.urunId}>
-                    {urun.ad} x{kalem.adet} = {araToplam.toLocaleString("tr-TR")} ₺
-                  </li>
-                );
-              })}
-            </ul>
-            <p>
-              Toplam: {toplamAdet} ürün, {toplamFiyat.toLocaleString("tr-TR")} ₺
-            </p>
-          </>
-        )}
-      </div>
-
-      <input
-        type="search"
-        className="arama-kutusu"
-        placeholder="Ürün ara..."
-        value={arama}
-        onChange={(e) => setArama(e.target.value)}
-      />
-
-      <ProductList urunler={bulunanlar} onSepeteEkle={sepeteUrunEkle} />
+      <Cart sepet={sepet} onCikar={sepettenCikar} />
+      <SearchBar arama={arama} onAramaDegis={setArama} />
+      <ProductList urunler={bulunanlar} onSepeteEkle={sepeteUrunEkle} sepettekiUrunler={sepet} />
     </>
   );
 }
