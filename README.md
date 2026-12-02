@@ -9,7 +9,7 @@ Her hafta bir klasör (`hafta-1`, `hafta-2`, ...), içinde her gün bir klasör.
 | Hafta | Odak | Durum |
 |---|---|---|
 | [1](hafta-1/) | JS/TS temelleri, Vite ile React projesi, component / props / state | ✅ Tamamlandı |
-| [2](hafta-2/) | `useEffect`, API'den veri çekme, ürün listesi ekranı | 🟡 Devam ediyor (Gün 8/14) |
+| [2](hafta-2/) | `useEffect`, API'den veri çekme, ürün listesi ekranı | 🟡 Devam ediyor (Gün 9/14) |
 | 3 | Form, routing, sipariş oluşturma ekranı | ⚪ |
 | 4 | Hata yönetimi, deploy (Vercel / Netlify) | ⚪ |
 
