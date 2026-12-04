@@ -11,7 +11,7 @@ Hedef: kendi .NET backend'ime (OrderInventory) React ile CRUD ekranları yazabil
 | Hafta | Odak | Durum |
 |---|---|---|
 | [1](hafta-1/) | JS/TS temelleri, Vite ile React projesi, component / props / state | ✅ Tamamlandı |
-| [2](hafta-2/) | `useEffect`, gerçek API, custom hook, TanStack Query, CSS | 🟡 Devam ediyor (Gün 10/14) |
+| [2](hafta-2/) | `useEffect`, gerçek API, custom hook, TanStack Query, CSS | 🟡 Devam ediyor (Gün 11/14) |
 | 3 | Routing, global state (sepet), formlar, sipariş oluşturma | ⚪ |
 | 4 | Admin CRUD, hata yönetimi, login, test, deploy | ⚪ |
 | 5 | Son rötuşlar ve değerlendirme (Gün 29–30) | ⚪ |
@@ -35,7 +35,7 @@ Bonus görevler isteğe bağlıdır. Zaman kalırsa yapılır.
 | 8 | ✅ `useEffect`, mock API |
 | 9 | ✅ Gerçek API, hata durumu, `AbortController` |
 | 10 | ✅ Custom hook: `useDebounce`, `useUrunler`, `useSepet` |
-| 11 | Sayfalama ve backend'de arama |
+| 11 | ✅ Sayfalama ve backend'de arama |
 | 12 | TanStack Query: loading / error / retry tek hook'ta |
 | 13 | CSS: flexbox, grid, responsive |
 | 14 | Hafta tekrarı, tek kalıcı uygulamaya geçiş (`order-inventory-web`) |
