@@ -18,13 +18,14 @@ Hedef: kendi .NET backend'ime (OrderInventory) React ile CRUD ekranları yazabil
 
 ### Günlük çalışma düzeni
 
-Günde **3 × 45 dk**:
+Günde **3 × 45 dk**. Gün 12'den itibaren yöntem: **ben tarif ederim, AI yazar, ben incelerim.**
+İleride kodu çoğunlukla AI yazacak; asıl beceri onu okuyup yanlışını görebilmek.
 
-1. **Okuma** (45 dk): kısa ders dosyaları, her biri tek bir konu
-2. **Alıştırma** (45 dk): küçük adımlara bölünmüş görevler
-3. **Alıştırma + sorular** (45 dk): kalan görevler ve 1–2 kısa "neden?" sorusu
+1. **Kavram** (~20 dk): kısa ders dosyası, sadece "neden böyle çalışıyor"
+2. **Tarif et, AI yazsın** (~40 dk): özelliği kendi cümlelerimle tarif ederim (`TARIF.md`), kodu AI yazar, ben çalıştırırım
+3. **İnceleme** (~45 dk): yazılan kod hakkında "ne zaman çalışır, ne bozulur" soruları ve içine bilerek hata konmuş kodlarda hata avı
 
-Bonus görevler isteğe bağlıdır. Zaman kalırsa yapılır.
+Gün 4–11 arası klasik düzendeydi: ders dosyaları + adım adım elle yazılan alıştırmalar.
 
 ### Gün gün plan
 
@@ -37,8 +38,8 @@ Bonus görevler isteğe bağlıdır. Zaman kalırsa yapılır.
 | 10 | ✅ Custom hook: `useDebounce`, `useUrunler`, `useSepet` |
 | 11 | ✅ Sayfalama ve backend'de arama |
 | 12 | TanStack Query: loading / error / retry tek hook'ta |
-| 13 | CSS: flexbox, grid, responsive |
-| 14 | Hafta tekrarı, tek kalıcı uygulamaya geçiş (`order-inventory-web`) |
+| 13 | Kalıcı uygulamaya geçiş (`order-inventory-web`), mağaza oraya taşınır |
+| 14 | CSS: flexbox, grid, responsive; hafta tekrarı |
 | 15 | React Router: sayfalar ve menü |
 | 16 | Ürün detay sayfası, URL parametreleri |
 | 17 | Sepeti global yap: Context + `useReducer` |
