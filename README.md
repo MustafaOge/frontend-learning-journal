@@ -11,19 +11,20 @@ Hedef: kendi .NET backend'ime (OrderInventory) React ile CRUD ekranları yazabil
 | Hafta | Odak | Durum |
 |---|---|---|
 | [1](hafta-1/) | JS/TS temelleri, Vite ile React projesi, component / props / state | ✅ Tamamlandı |
-| [2](hafta-2/) | `useEffect`, gerçek API, custom hook, TanStack Query, CSS | 🟡 Devam ediyor (Gün 11/14) |
+| [2](hafta-2/) | `useEffect`, gerçek API, custom hook, TanStack Query, CSS | 🟡 Devam ediyor (Gün 12/14) |
 | 3 | Routing, global state (sepet), formlar, sipariş oluşturma | ⚪ |
 | 4 | Admin CRUD, hata yönetimi, login, test, deploy | ⚪ |
 | 5 | Son rötuşlar ve değerlendirme (Gün 29–30) | ⚪ |
 
 ### Günlük çalışma düzeni
 
-Günde **3 × 45 dk**. Gün 12'den itibaren yöntem: **ben tarif ederim, AI yazar, ben incelerim.**
-İleride kodu çoğunlukla AI yazacak; asıl beceri onu okuyup yanlışını görebilmek.
+Günde **3 × 45 dk**. Gün 12'den itibaren AI'nın yazdığı kodu inceliyorum; sonraki günlerde
+alışma biçimi de değişiyor: gerçek proje kodunu okuyor, anlamadığım yeri kendim soruyor ve
+az sayıda hata senaryosunu tartışıyorum. Bu yöntemi birkaç gün deneyip sonra değerlendireceğiz.
 
-1. **Kavram** (~20 dk): kısa ders dosyası, sadece "neden böyle çalışıyor"
-2. **Tarif et, AI yazsın** (~40 dk): özelliği kendi cümlelerimle tarif ederim (`TARIF.md`), kodu AI yazar, ben çalıştırırım
-3. **İnceleme** (~45 dk): yazılan kod hakkında "ne zaman çalışır, ne bozulur" soruları ve içine bilerek hata konmuş kodlarda hata avı
+1. **Gerçek kodu oku:** mevcut uygulamadaki ilgili akışı takip et, anlamadığın satırları işaretle.
+2. **Sorunu sen sor:** takıldığın satırı ve neyin belirsiz olduğunu söyle; açıklamayı o noktadan başlat.
+3. **Hata senaryoları:** günde 2–3 "bu kod hangi durumda bozulur?" sorusu. Ölçüm/sayma soruları ve uydurma hata dosyaları yok.
 
 Gün 4–11 arası klasik düzendeydi: ders dosyaları + adım adım elle yazılan alıştırmalar.
 
@@ -37,8 +38,8 @@ Gün 4–11 arası klasik düzendeydi: ders dosyaları + adım adım elle yazıl
 | 9 | ✅ Gerçek API, hata durumu, `AbortController` |
 | 10 | ✅ Custom hook: `useDebounce`, `useUrunler`, `useSepet` |
 | 11 | ✅ Sayfalama ve backend'de arama |
-| 12 | TanStack Query: loading / error / retry tek hook'ta |
-| 13 | Kalıcı uygulamaya geçiş (`order-inventory-web`), mağaza oraya taşınır |
+| 12 | ✅ TanStack Query: loading / error / retry tek hook'ta |
+| 13 | [Gerçek kodu okuma](hafta-2/gun13/README.md): mağazanın retry akışı; kalıcı uygulamaya geçişe hazırlık |
 | 14 | CSS: flexbox, grid, responsive; hafta tekrarı |
 | 15 | React Router: sayfalar ve menü |
 | 16 | Ürün detay sayfası, URL parametreleri |
