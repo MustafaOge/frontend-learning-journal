@@ -1,0 +1,10 @@
+{
+  // Journal + OrderInventory tek pencerede.
+  // Journal ilk klasör: Claude Code oturumu burada açılır, hafıza (çalışma yöntemi vb.) yüklenir.
+  // OrderInventory'nin bu reponun yanında (../OrderInventory) klonlanmış olması gerekir.
+  "folders": [
+    { "name": "Journal", "path": "." },
+    { "name": "OrderInventory", "path": "../OrderInventory" }
+  ],
+  "settings": {}
+}

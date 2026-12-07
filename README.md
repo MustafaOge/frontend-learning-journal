@@ -2,7 +2,7 @@
 
 C# / .NET backend geçmişimin üzerine **React + TypeScript** öğrenerek full stack geliştiriciye dönüşme sürecimin günlük kaydı.
 
-Her hafta bir klasör (`hafta-1`, `hafta-2`, ...), içinde her gün bir klasör. Gün numaraları haftalar boyunca devam eder (`hafta-1/gun1` … `gun7`, `hafta-2/gun8` … `gun14`). Klasörlerde konu anlatımlı örnek dosyalar, alıştırmalar ve çözümler. Örneklerde C# karşılıklarını (LINQ, `Task<T>`, `readonly` vb.) not ederek ilerliyorum.
+Her hafta bir klasör (`hafta-1`, `hafta-2`, ...), içinde her gün bir klasör. Gün numaraları haftalar boyunca devam eder (`hafta-1/gun1` … `gun7`, `hafta-2/gun8` … `gun14`). Gün 14'e kadar klasörlerde ders dosyaları ve alıştırmalar var. Gün 15'ten itibaren kod gerçek uygulamada ([OrderInventory](https://github.com/MustafaOge/OrderInventory) reposunun `web/` klasörü), buradaki gün klasörlerinde sadece brifing ve günlük notlarım duruyor.
 
 ## Yol haritası (30 gün)
 
@@ -11,22 +11,29 @@ Hedef: kendi .NET backend'ime (OrderInventory) React ile CRUD ekranları yazabil
 | Hafta | Odak | Durum |
 |---|---|---|
 | [1](hafta-1/) | JS/TS temelleri, Vite ile React projesi, component / props / state | ✅ Tamamlandı |
-| [2](hafta-2/) | `useEffect`, gerçek API, custom hook, TanStack Query, CSS | 🟡 Devam ediyor (Gün 12/14) |
-| 3 | Routing, global state (sepet), formlar, sipariş oluşturma | ⚪ |
-| 4 | Admin CRUD, hata yönetimi, login, test, deploy | ⚪ |
+| [2](hafta-2/) | `useEffect`, gerçek API, custom hook, TanStack Query, CSS | ✅ Tamamlandı |
+| 3 | Gerçek uygulama: kurulum, ürünler, sepet, sipariş formu | 🟡 |
+| 4 | Login, admin CRUD, hata yönetimi, test, deploy | ⚪ |
 | 5 | Son rötuşlar ve değerlendirme (Gün 29–30) | ⚪ |
 
-### Günlük çalışma düzeni
+### Çalışma yöntemi (Gün 15'ten itibaren)
 
-Günde **3 × 45 dk**. Gün 12'den itibaren AI'nın yazdığı kodu inceliyorum; sonraki günlerde
-alışma biçimi de değişiyor: gerçek proje kodunu okuyor, anlamadığım yeri kendim soruyor ve
-az sayıda hata senaryosunu tartışıyorum. Bu yöntemi birkaç gün deneyip sonra değerlendireceğiz.
+İşte kodu çoğunlukla AI araçlarına yazdıracağım. O yüzden amaç her detayı ezberlemek değil;
+AI'yı yönlendirebilmek, ürettiği kodu anlayıp doğru mu karar verebilmek ve uygulamanın nasıl
+çalıştığını bilmek. Her gün gerçek uygulamaya **bir gerçek özellik** ekleniyor. Günde **3 × 45 dk**:
 
-1. **Gerçek kodu oku:** mevcut uygulamadaki ilgili akışı takip et, anlamadığın satırları işaretle.
-2. **Sorunu sen sor:** takıldığın satırı ve neyin belirsiz olduğunu söyle; açıklamayı o noktadan başlat.
-3. **Hata senaryoları:** günde 2–3 "bu kod hangi durumda bozulur?" sorusu. Ölçüm/sayma soruları ve uydurma hata dosyaları yok.
+1. **Brifing** (~15 dk): o günün özelliği için gerçekten gereken 2-3 kavram, .NET karşılıklarıyla.
+2. **Yaptır** (~75 dk): özelliği kendi prompt'umla AI'ya yaptırırım, çalıştırırım, beğenmediğimi düzelttiririm.
+3. **Anla ve kapat** (~30 dk): üretilen kodun kritik 2-3 noktası (hata nerede saklanır, karar neden böyle), günlük notu (`NOTLAR.md`), commit.
 
-Gün 4–11 arası klasik düzendeydi: ders dosyaları + adım adım elle yazılan alıştırmalar.
+Quiz ve hazır soru yok; sorular benden geliyor. AI'nın kodunu kontrol ederken baktığım şeyler
+[AI-KONTROL-LISTESI.md](AI-KONTROL-LISTESI.md)'de, her gün büyüyor.
+
+**Neyi öğreniyorum:** React'in zihinsel modeli, server state / client state, routing, form + validation,
+JWT ve CORS, debug (Network, Console, React DevTools, TS hataları), proje yapısı, build, deploy.
+**AI'ya bırakıyorum:** CSS / Tailwind detayları, JSX ayrıntısı, kütüphane API ezberi, boilerplate.
+
+Gün 1–11 klasik düzendeydi (ders dosyası + elle alıştırma), Gün 12–14 "tarif et, AI yazsın, incele" denemesiydi.
 
 ### Gün gün plan
 
@@ -39,22 +46,17 @@ Gün 4–11 arası klasik düzendeydi: ders dosyaları + adım adım elle yazıl
 | 10 | ✅ Custom hook: `useDebounce`, `useUrunler`, `useSepet` |
 | 11 | ✅ Sayfalama ve backend'de arama |
 | 12 | ✅ TanStack Query: loading / error / retry tek hook'ta |
-| 13 | [Gerçek kodu okuma](hafta-2/gun13/README.md): mağazanın retry akışı; kalıcı uygulamaya geçişe hazırlık |
-| 14 | CSS: flexbox, grid, responsive; hafta tekrarı |
-| 15 | React Router: sayfalar ve menü |
-| 16 | Ürün detay sayfası, URL parametreleri |
-| 17 | Sepeti global yap: Context + `useReducer` |
-| 18 | Sepeti `localStorage`'da sakla, hafta tekrarı |
-| 19 | Formlar: elle controlled form ve validation |
-| 20 | `react-hook-form` + `zod` |
-| 21 | Sipariş oluşturma (POST), backend hatalarını forma yansıtma |
-| 22 | Admin: ürün ekle / düzenle / sil |
-| 23 | Hata yönetimi: toast bildirimleri, error boundary |
-| 24 | Login (JWT), token'ı isteklere ekleme |
-| 25 | Korumalı sayfalar, çıkış yapma |
-| 26 | Test: Vitest + React Testing Library ile ilk testler |
-| 27 | Deploy: frontend (Vercel), environment variable'lar |
-| 28 | Deploy: backend, production'da CORS |
+| 13 | ✅ [Gerçek kodu okuma](hafta-2/gun13/README.md): mağazanın retry akışı |
+| 14 | ✅ [CSS: flexbox, grid, responsive](hafta-2/gun14/README.md) |
+| 15 | [Gerçek uygulamayı kur](hafta-3/gun15/README.md): Vite + Tailwind + shadcn/ui, Swagger'dan API tipleri, ilk ürün listesi |
+| 16–17 | Ürün listesi ve detay sayfası: React Router, URL'de sayfa / arama |
+| 18 | Sepet: global state, `localStorage` |
+| 19–20 | Sipariş formu: `react-hook-form` + `zod`, POST, backend hatalarını forma yansıtma |
+| 21–22 | Login (JWT), korumalı sayfalar, çıkış |
+| 23–24 | Admin: ürün ekle / düzenle / sil (mutation, cache invalidation) |
+| 25 | Hata yönetimi: toast bildirimleri, error boundary |
+| 26 | Test: Vitest + React Testing Library |
+| 27–28 | Deploy: frontend + backend, environment variable'lar, production'da CORS |
 | 29 | Uygulamanın README'si, ekran görüntüleri, son düzeltmeler |
 | 30 | Değerlendirme: ne öğrendim, sırada ne var |
 
@@ -73,6 +75,16 @@ Gün 4'ten itibaren klasörler birer Vite + React projesi:
 cd hafta-1/gun4
 npm install
 npm run dev
+```
+
+Gün 15'ten itibaren kod [OrderInventory](https://github.com/MustafaOge/OrderInventory) reposunun `web/`
+klasöründe. İki repoyu tek VS Code penceresinde açmak için [frontend.code-workspace](frontend.code-workspace)
+dosyası var (**File → Open Workspace from File...**). Bunun için iki reponun yan yana klonlanmış olması gerekir:
+
+```
+Projects/
+├── frontend-learning-journal/
+└── OrderInventory/
 ```
 
 ## Kaynaklar
