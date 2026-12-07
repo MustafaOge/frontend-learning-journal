@@ -1,0 +1,296 @@
+/* Global stiller.
+   Gün 14: bugün CSS konumuz. Mağazanın düzenini belirleyen kurallar:
+     .urun-listesi → grid   (ürün kartları)
+     .sayfalama    → flex   (sayfa butonları)
+     .satir        → flex   (ders dosyasındaki buton sıraları)
+   Ders dosyasının kuralları en altta. */
+
+:root {
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color-scheme: light dark;
+  --kenar: #d9d7de;
+  --soluk: #888;
+  --vurgu: #6d28d9;
+  --kirmizi: #dc2626;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h2 {
+  margin-top: 48px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--kenar);
+}
+
+/* Ders dosyalarının kullandığı sınıflar */
+.kart {
+  border: 1px solid var(--kenar);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+.kutu {
+  border: 1px solid var(--kenar);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 6px 0;
+}
+.soluk {
+  color: var(--soluk);
+  font-size: 0.9em;
+}
+.vurgu {
+  color: var(--vurgu);
+  font-weight: 600;
+}
+.etiket {
+  margin-right: 8px;
+}
+.rozet {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--vurgu);
+  color: white;
+  font-size: 0.8em;
+}
+
+/* Alıştırmanın kullandığı sınıflar */
+/* Gün 14: GRID. Sütun sayısı yazılmamış; "en az 200px, sığdığı kadar" (01-FlexGrid, bölüm 2). */
+.urun-listesi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+.urun-kart {
+  border: 1px solid var(--kenar);
+  border-radius: 8px;
+  padding: 12px 16px;
+  /* Gün 14, tarif 3: kartın içi alt alta dizilmiş bir flex sütunu (butonu aşağı itebilmek için). */
+  display: flex;
+  flex-direction: column;
+}
+.urun-kart h3 {
+  margin: 0 0 4px;
+}
+.urun-kart.tukendi {
+  opacity: 0.55;
+}
+.urun-fiyat {
+  font-size: 1.2em;
+  font-weight: 600;
+}
+.urun-etiket {
+  display: inline-block;
+  margin: 4px 4px 0 0;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--kenar) 50%, transparent);
+  font-size: 0.8em;
+}
+.etiket-tukendi {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--kirmizi);
+  color: white;
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+/* Gün 5: state ve olaylar */
+button {
+  font: inherit;
+  padding: 4px 12px;
+  border: 1px solid var(--kenar);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  border-color: var(--vurgu);
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+input[type="text"],
+input[type="search"],
+input[type="number"],
+select {
+  font: inherit;
+  padding: 4px 8px;
+  border: 1px solid var(--kenar);
+  border-radius: 6px;
+  background: transparent;
+}
+.satir {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.arama-kutusu {
+  width: 50%; /* Gün 14, tarif 4: ekranın yarısı (telefonda tam genişlik, dosyanın sonunda) */
+  box-sizing: border-box;
+  margin: 16px 0;
+}
+.sepet {
+  border: 2px solid var(--vurgu);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+.sepet ul {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+.urun-kart button {
+  /* Gün 14, tarif 3: "üstümdeki boş yerin hepsini ben alayım" → buton kartın en altına iner.
+     Aynı satırdaki kartlar grid'de zaten eşit boyda, butonlar böylece aynı hizaya gelir. */
+  margin-top: auto;
+}
+.urun-kart .etiket-tukendi {
+  align-self: flex-start; /* flex sütununda kartın genişliğine yayılmasın */
+  margin-bottom: 8px;
+}
+
+/* Gün 8: useEffect */
+.yukleniyor {
+  color: var(--soluk);
+  font-style: italic;
+}
+
+/* Gün 9: fetch, hata, iptal */
+.basarili {
+  color: #16a34a;
+}
+.hatali {
+  color: var(--kirmizi);
+}
+.hata-kutusu {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--kirmizi);
+  background: color-mix(in srgb, var(--kirmizi) 8%, transparent);
+}
+pre.json {
+  max-height: 200px;
+  overflow: auto;
+  padding: 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--kenar) 35%, transparent);
+  font-size: 0.85em;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.tablo {
+  border-collapse: collapse;
+}
+.tablo th,
+.tablo td {
+  padding: 4px 12px;
+  border-bottom: 1px solid var(--kenar);
+  text-align: left;
+}
+
+/* Gün 11: sayfalama */
+/* Gün 14: FLEX. Butonlar ve yazı yan yana, aralarında 12px, dikeyde ortalı. */
+.sayfalama {
+  display: flex;
+  justify-content: center; /* Gün 14, tarif 4: ortada */
+  gap: 12px;
+  align-items: center;
+  margin: 16px 0;
+}
+
+/* Gün 14: 01-FlexGrid ders dosyası */
+.ornek {
+  margin-bottom: 16px;
+}
+.sahne {
+  padding: 8px;
+  margin: 8px 0;
+  border: 2px dashed var(--kenar);
+  border-radius: 6px;
+}
+.blok {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--vurgu) 20%, transparent);
+  text-align: center;
+}
+.medya-ornek {
+  display: flex;
+  gap: 8px;
+}
+.medya-ornek .blok {
+  flex: 1;
+}
+@media (max-width: 600px) {
+  .medya-ornek {
+    flex-direction: column;
+  }
+}
+
+/* Gün 14: mağaza düzeni (TARIF.md) */
+.magaza-header {
+  /* sticky: sayfa kayınca header üstte yapışık kalır. Ama sadece kendi kutusu
+     (.magaza) ekrandayken; mağazanın dışına kaydırınca o da gider. */
+  position: sticky;
+  top: 0;
+  z-index: 10; /* ürün kartlarının üstünde görünsün */
+  display: flex;
+  justify-content: space-between; /* "Mağaza" solda, sepet sağda */
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--kenar);
+  background: Canvas; /* sayfanın arka plan rengi (açık/koyu tema); altındaki ürünler görünmesin */
+}
+.sepet-alani {
+  position: relative; /* panel bu kutuya göre konumlanacak */
+}
+.sepet-butonu {
+  position: relative; /* rozet bu butona göre konumlanacak */
+  font-size: 1.3em;
+}
+.sepet-rozet {
+  position: absolute; /* butonun sağ üst köşesine */
+  top: -6px;
+  right: -8px;
+  min-width: 18px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--vurgu);
+  color: white;
+  font-size: 0.6em;
+  line-height: 18px;
+}
+.sepet-panel {
+  position: absolute; /* akıştan çıkar, ürünlerin üstüne biner */
+  top: calc(100% + 8px);
+  right: 0;
+  width: 320px;
+  max-width: 90vw;
+  max-height: 70vh;
+  overflow-y: auto; /* çok ürün olursa panelin içi kayar */
+}
+.sepet-panel .sepet {
+  margin: 0;
+  background: Canvas;
+}
+@media (max-width: 600px) {
+  .arama-kutusu {
+    width: 100%;
+  }
+}
