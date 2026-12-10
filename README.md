@@ -4,36 +4,47 @@ C# / .NET backend geçmişimin üzerine **React + TypeScript** öğrenerek full 
 
 Her hafta bir klasör (`hafta-1`, `hafta-2`, ...), içinde her gün bir klasör. Gün numaraları haftalar boyunca devam eder (`hafta-1/gun1` … `gun7`, `hafta-2/gun8` … `gun14`). Gün 14'e kadar klasörlerde ders dosyaları ve alıştırmalar var. Gün 15'ten itibaren kod gerçek uygulamada ([OrderInventory](https://github.com/MustafaOge/OrderInventory) reposunun `web/` klasörü), buradaki gün klasörlerinde sadece brifing ve günlük notlarım duruyor.
 
-## Yol haritası (30 gün)
+## Yol haritası
 
-Hedef: kendi .NET backend'ime (OrderInventory) React ile CRUD ekranları yazabilmek. 30. günün sonunda canlıda çalışan bir uygulama.
+Hedef: kendi .NET backend'ime (OrderInventory) React ile CRUD ekranları yazabilmek. Gün 23'ün sonunda canlıda çalışan bir uygulama.
 
 | Hafta | Odak | Durum |
 |---|---|---|
 | [1](hafta-1/) | JS/TS temelleri, Vite ile React projesi, component / props / state | ✅ Tamamlandı |
 | [2](hafta-2/) | `useEffect`, gerçek API, custom hook, TanStack Query, CSS | ✅ Tamamlandı |
-| 3 | Gerçek uygulama: kurulum, ürünler, sepet, sipariş formu | 🟡 |
-| 4 | Login, admin CRUD, hata yönetimi, test, deploy | ⚪ |
-| 5 | Son rötuşlar ve değerlendirme (Gün 29–30) | ⚪ |
+| 3 | Gerçek uygulama: kurulum, routing, form, mutation | 🟡 |
+| 4 | Login (JWT), deploy | ⚪ |
 
-### Çalışma yöntemi (Gün 15'ten itibaren)
+### Çalışma yöntemi (Gün 16'dan itibaren)
 
-İşte kodu çoğunlukla AI araçlarına yazdıracağım. O yüzden amaç her detayı ezberlemek değil;
-AI'yı yönlendirebilmek, ürettiği kodu anlayıp doğru mu karar verebilmek ve uygulamanın nasıl
-çalıştığını bilmek. Her gün gerçek uygulamaya **bir gerçek özellik** ekleniyor. Günde **3 × 45 dk**:
+Hedefim full stack (.NET + React). İşte AI ile çalışacağım ama AI'nın yazdığını yargılayabilmem için
+önemli kısmı bir kez kendim yazmış olmam gerekiyor. Ayrım kuralım:
+**"Bunu bir bug'da ya da mülakatta kafamda çalıştırmam gerekir mi?"** Evet ise elle yazarım, hayır ise AI yazar.
 
-1. **Brifing** (~15 dk): o günün özelliği için gerçekten gereken 2-3 kavram, .NET karşılıklarıyla.
-2. **Yaptır** (~75 dk): özelliği kendi prompt'umla AI'ya yaptırırım, çalıştırırım, beğenmediğimi düzelttiririm.
-3. **Anla ve kapat** (~30 dk): üretilen kodun kritik 2-3 noktası (hata nerede saklanır, karar neden böyle), günlük notu (`NOTLAR.md`), commit.
+| Ben yazarım (mantık, akış) | AI yazar (görünüm, kurulum) |
+|---|---|
+| state, props, veri akışı | Tailwind class'ları, shadcn component'leri |
+| `useQuery` / `useMutation`, loading / error | config, paket kurulumu |
+| routing, URL'deki state | API tiplerinin üretilmesi |
+| form mantığı, validation, submit | layout, ikonlar, responsive |
+| auth akışı, token, korumalı sayfa | tekrar eden boilerplate |
 
-Quiz ve hazır soru yok; sorular benden geliyor. AI'nın kodunu kontrol ederken baktığım şeyler
-[AI-KONTROL-LISTESI.md](AI-KONTROL-LISTESI.md)'de, her gün büyüyor.
+Her gün gerçek uygulamaya **bir özellik**, günde **3 × 45 dk**:
 
-**Neyi öğreniyorum:** React'in zihinsel modeli, server state / client state, routing, form + validation,
-JWT ve CORS, debug (Network, Console, React DevTools, TS hataları), proje yapısı, build, deploy.
-**AI'ya bırakıyorum:** CSS / Tailwind detayları, JSX ayrıntısı, kütüphane API ezberi, boilerplate.
+1. **Brifing** (~15 dk): o günün 2-3 kavramı, .NET karşılıklarıyla.
+2. **Ben yazarım** (~60 dk): özelliğin mantığını AI'ya kod yazdırmadan yazarım; ekran çirkin olabilir.
+   Takılırsam kod değil ipucu isterim (ipucu → kavram → pseudo code).
+3. **AI rötuşu** (~15 dk): çalışan kodu "güzelleştir, mantığa dokunma" diye AI'ya veririm, `git diff` ile kontrol ederim.
+4. **Review** (~30 dk): kodum PR gibi incelenir, 1-2 şeyi düzeltirim, `NOTLAR.md`, commit.
 
-Gün 1–11 klasik düzendeydi (ders dosyası + elle alıştırma), Gün 12–14 "tarif et, AI yazsın, incele" denemesiydi.
+Haftada bir **AI'sız prova** (45 dk): küçük bir ekranı sıfırdan, AI'sız yazarım. Mülakat provası.
+AI'nın kodunu kontrol ederken baktığım şeyler [AI-KONTROL-LISTESI.md](AI-KONTROL-LISTESI.md)'de.
+
+**Hazır sayılmam için:** liste + arama + detay + form ekranını AI'sız ~45 dakikada yazabilmek,
+bir bug'ı Network / Console / React DevTools ile bulabilmek, AI'nın kodundaki yanlışı gerekçesiyle gösterebilmek.
+
+Gün 1–11 klasik düzendeydi (ders dosyası + elle alıştırma), Gün 12–14 "tarif et, AI yazsın, incele",
+Gün 15 "AI'ya yaptır" denemesiydi.
 
 ### Gün gün plan
 
@@ -48,17 +59,14 @@ Gün 1–11 klasik düzendeydi (ders dosyası + elle alıştırma), Gün 12–14
 | 12 | ✅ TanStack Query: loading / error / retry tek hook'ta |
 | 13 | ✅ [Gerçek kodu okuma](hafta-2/gun13/README.md): mağazanın retry akışı |
 | 14 | ✅ [CSS: flexbox, grid, responsive](hafta-2/gun14/README.md) |
-| 15 | [Gerçek uygulamayı kur](hafta-3/gun15/README.md): Vite + Tailwind + shadcn/ui, Swagger'dan API tipleri, ilk ürün listesi |
-| 16–17 | Ürün listesi ve detay sayfası: React Router, URL'de sayfa / arama |
-| 18 | Sepet: global state, `localStorage` |
-| 19–20 | Sipariş formu: `react-hook-form` + `zod`, POST, backend hatalarını forma yansıtma |
-| 21–22 | Login (JWT), korumalı sayfalar, çıkış |
-| 23–24 | Admin: ürün ekle / düzenle / sil (mutation, cache invalidation) |
-| 25 | Hata yönetimi: toast bildirimleri, error boundary |
-| 26 | Test: Vitest + React Testing Library |
-| 27–28 | Deploy: frontend + backend, environment variable'lar, production'da CORS |
-| 29 | Uygulamanın README'si, ekran görüntüleri, son düzeltmeler |
-| 30 | Değerlendirme: ne öğrendim, sırada ne var |
+| 15 | ✅ [Gerçek uygulamayı kur](hafta-3/gun15/README.md): Vite + Tailwind + shadcn/ui, Swagger'dan API tipleri, ilk ürün listesi |
+| 16 | [Routing: ürün detay sayfası](hafta-3/gun16/README.md), 404 |
+| 17–18 | Ürün ekle / düzenle formu: `react-hook-form` + `zod`, `useMutation`, cache invalidation, backend hatasını forma yansıtma. Gün 18 sonu: **kontrol noktası** |
+| 19 | Ürün silme + sipariş verme (mutation pekiştirme) |
+| 20–21 | Login: backend'e JWT, frontend'de token, korumalı admin sayfaları |
+| 22–23 | Deploy: frontend + backend, environment variable'lar, production'da CORS |
+
+Sonraya kalanlar: sepet (`localStorage`), toast / error boundary, Vitest, README ve ekran görüntüleri.
 
 ## Çalıştırma
 

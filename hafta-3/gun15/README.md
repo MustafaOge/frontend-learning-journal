@@ -18,7 +18,7 @@ backend'den ürünleri çekip listeleyecek.
 Bunları Gün 4'ten beri kullanıyorsun. Bugün tek fark, projeyi sıfırdan AI'ya kurduracak olman.
 
 ### Tailwind + shadcn/ui: stil işini AI'ya bırakmak
-
+ 
 - **Tailwind:** Stil, CSS dosyasında değil class isimlerinde yazılır: `className="flex gap-4 p-4"`.
   Ayrıntısını bilmen gerekmiyor. AI yazar, sen ekrana bakarsın. Gün 14'te gördüğün
   flex/grid fikri yeterli.
@@ -45,13 +45,13 @@ Vite proxy (`/api` → backend) Gün 9'daki ile aynı, CORS'a takılmamak için.
 
 ### Hedef: bitti sayılması için
 
-- [ ] `OrderInventory/web/` altında Vite + React + TypeScript projesi var, `npm run dev` açılıyor
-- [ ] Tailwind çalışıyor, shadcn kurulu, en az `button` ve `card` component'leri eklenmiş
-- [ ] `/api` istekleri backend'e gidiyor (Vite proxy, `http://localhost:5271`)
-- [ ] `npm run api:tipler` gibi bir script backend'in şemasından `schema.d.ts` üretiyor
-- [ ] TanStack Query kurulu. Ana sayfa ürünlerin ilk sayfasını shadcn `Card`'larıyla listeliyor,
+- [x] `OrderInventory/web/` altında Vite + React + TypeScript projesi var, `npm run dev` açılıyor
+- [x] Tailwind çalışıyor, shadcn kurulu, en az `button` ve `card` component'leri eklenmiş
+- [x] `/api` istekleri backend'e gidiyor (Vite proxy, `http://localhost:5271`)
+- [x] `npm run api:tipler` gibi bir script backend'in şemasından `schema.d.ts` üretiyor
+- [x] TanStack Query kurulu. Ana sayfa ürünlerin ilk sayfasını shadcn `Card`'larıyla listeliyor,
       yükleniyor ve hata durumları da var
-- [ ] Ürün tipi elle yazılmamış, üretilen şemadan geliyor
+- [x] Ürün tipi elle yazılmamış, üretilen şemadan geliyor
 
 OrderInventory'de önce bir branch aç: `git checkout -b feat/web-kurulum`.
 Backend çalışıyor olmalı, tip üretimi şemayı oradan okuyacak.
