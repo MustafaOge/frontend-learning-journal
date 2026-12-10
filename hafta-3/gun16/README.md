@@ -65,13 +65,33 @@ Ben `null` öneriyorum. Ama karar senin, review'da konuşuruz.
 
 ### Adım 3: `useProduct(id)` hook'u (15 dk)
 
-- Dosya: `features/products/useProduct.ts`. `useProducts`'ı örnek al.
-- Endpoint: `api.GET('/api/Product/{id}', { params: { path: { id } } })`
-- 404 gelirse ne döneceğine yukarıdaki brifinge göre sen karar ver.
+**Ne yazıyorsun:** Tek bir ürünü backend'den çeken bir hook. `useProducts` liste çekiyordu, bu tek ürün çekecek.
+Bu adımda ekranda bir şey değişmez; hook'u Adım 4'teki sayfa kullanacak.
+
+| | |
+|---|---|
+| **Dosya** | `web/src/features/products/useProduct.ts` (yeni) |
+| **Fonksiyon** | `export function useProduct(id: number)` |
+| **İçinde** | `useQuery({ queryKey, queryFn })` döndürür, `useProducts.ts` ile aynı kalıp |
+| **queryKey** | `['products', id]` |
+| **İstek** | `api.GET('/api/Product/{id}', { params: { path: { id } } })` |
+
+`queryFn` içinde `response.status`'a bakıp üç durumu ayır:
+
+| Backend cevabı | `queryFn` ne yapar | Component'te sonuç |
+|---|---|---|
+| 200 | `data`'yı döndürür | `data` = ürün |
+| 404 | `null` döndürür | `data` = `null` → "Ürün bulunamadı" |
+| diğer (500, backend kapalı) | `throw new Error(...)` | `isError` = `true` |
+
+**Kontrol:** `npx tsc -b` hatasız. Dosyanın üstündeki `useProduct`'ın üzerine gelince VS Code
+dönüş tipinde `ProductDto | null` görmelisin.
 
 ### Adım 4: `ProductDetail` sayfası (15 dk)
 
-- `useParams`'tan id'yi al, number'a çevir, hook'a ver.
+- Dosya: `web/src/features/products/ProductDetail.tsx` (yeni), `export function ProductDetail()`.
+  `App.tsx`'teki `<p>Detay sayfası</p>` yerine bunu koy.
+- `useParams()`'tan `id`'yi al (string gelir), `Number(...)` ile çevir, `useProduct`'a ver.
 - Yükleniyor, hata ve bulunamadı durumlarının üçünü de ekranda göster.
 - Ürün adı, SKU, fiyat ve stoğu yazdır. Düz `<div>`'ler yeterli, güzelleştirmeyi sonra AI yapacak.
 - "← Ürünlere dön" linki ekle.
