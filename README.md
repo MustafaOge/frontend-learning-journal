@@ -62,7 +62,7 @@ Gün 15 "AI'ya yaptır" denemesiydi.
 | 15 | ✅ [Gerçek uygulamayı kur](hafta-3/gun15/README.md): Vite + Tailwind + shadcn/ui, Swagger'dan API tipleri, ilk ürün listesi |
 | 16 | ✅ [Routing: ürün detay sayfası](hafta-3/gun16/README.md), 404 |
 | 17 | ✅ [Ürün ekleme formu](hafta-3/gun17/README.md): `react-hook-form` + `zod`, `useMutation`, cache invalidation |
-| 18 | Ürün düzenleme formu, backend hatasını forma yansıtma. Gün sonu: **kontrol noktası** |
+| 18 | ✅ [Ürün düzenleme formu](hafta-3/gun18/README.md), backend hatasını forma yansıtma. Gün sonu: **kontrol noktası** |
 | 19 | Ürün silme + sipariş verme (mutation pekiştirme) |
 | 20–21 | Login: backend'e JWT, frontend'de token, korumalı admin sayfaları |
 | 22–23 | Deploy: frontend + backend, environment variable'lar, production'da CORS |
