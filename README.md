@@ -12,10 +12,10 @@ Hedef: kendi .NET backend'ime (OrderInventory) React ile CRUD ekranları yazabil
 |---|---|---|
 | [1](hafta-1/) | JS/TS temelleri, Vite ile React projesi, component / props / state | ✅ Tamamlandı |
 | [2](hafta-2/) | `useEffect`, gerçek API, custom hook, TanStack Query, CSS | ✅ Tamamlandı |
-| 3 | Gerçek uygulama: kurulum, routing, form, mutation | 🟡 |
-| 4 | Login (JWT), deploy | ⚪ |
+| [3](hafta-3/) | Gerçek uygulama, routing, form, mutation, giriş (JWT) | 🟡 |
+| 4 | Deploy | ⚪ |
 
-### Çalışma yöntemi (Gün 16'dan itibaren)
+### Çalışma yöntemi (Gün 16–19)
 
 Hedefim full stack (.NET + React). İşte AI ile çalışacağım ama AI'nın yazdığını yargılayabilmem için
 önemli kısmı bir kez kendim yazmış olmam gerekiyor. Ayrım kuralım:
@@ -46,6 +46,9 @@ bir bug'ı Network / Console / React DevTools ile bulabilmek, AI'nın kodundaki 
 Gün 1–11 klasik düzendeydi (ders dosyası + elle alıştırma), Gün 12–14 "tarif et, AI yazsın, incele",
 Gün 15 "AI'ya yaptır" denemesiydi.
 
+**Gün 20'de** 45 dakikalık bir kod inceleme pratiği yapıyorum. Beklenen davranışı tarif ediyorum,
+kodu AI yazıyor. Başarı ve hata akışlarını kodda takip edip tarayıcıda doğruluyorum.
+
 ### Gün gün plan
 
 | Gün | Konu |
@@ -63,8 +66,9 @@ Gün 15 "AI'ya yaptır" denemesiydi.
 | 16 | ✅ [Routing: ürün detay sayfası](hafta-3/gun16/README.md), 404 |
 | 17 | ✅ [Ürün ekleme formu](hafta-3/gun17/README.md): `react-hook-form` + `zod`, `useMutation`, cache invalidation |
 | 18 | ✅ [Ürün düzenleme formu](hafta-3/gun18/README.md), backend hatasını forma yansıtma. Gün sonu: **kontrol noktası** |
-| 19 | Ürün silme + sipariş verme (mutation pekiştirme) |
-| 20–21 | Login: backend'e JWT, frontend'de token, korumalı admin sayfaları |
+| 19 | ✅ [Ürün silme + sipariş verme](hafta-3/gun19/README.md) |
+| 20 | ✅ [Giriş formu ve çıkış](hafta-3/gun20/README.md), JWT'yi React state'inde tutma, AI kodunu inceleme. Elle pratik: `&&` ile koşullu render, prop ile indirme, `AuthContext` + `useAuth` |
+| 21 | `Login`'deki `onLogin` prop'unu `useAuth`'a taşıma, token'ı API'ye gönderme, ürün yönetimi için korumalı endpoint'ler ve sayfalar |
 | 22–23 | Deploy: frontend + backend, environment variable'lar, production'da CORS |
 
 Sonraya kalanlar: sepet (`localStorage`), toast / error boundary, Vitest, README ve ekran görüntüleri.
