@@ -68,7 +68,7 @@ kodu AI yazıyor. Başarı ve hata akışlarını kodda takip edip tarayıcıda 
 | 18 | ✅ [Ürün düzenleme formu](hafta-3/gun18/README.md), backend hatasını forma yansıtma. Gün sonu: **kontrol noktası** |
 | 19 | ✅ [Ürün silme + sipariş verme](hafta-3/gun19/README.md) |
 | 20 | ✅ [Giriş formu ve çıkış](hafta-3/gun20/README.md), JWT'yi React state'inde tutma, AI kodunu inceleme. Elle pratik: `&&` ile koşullu render, prop ile indirme, `AuthContext` + `useAuth` |
-| 21 | `Login`'deki `onLogin` prop'unu `useAuth`'a taşıma, token'ı API'ye gönderme, ürün yönetimi için korumalı endpoint'ler ve sayfalar |
+| 21 | ✅ [Token'ı API'ye gönderme, korumalı sayfalar](hafta-3/gun21/README.md): `onLogin` prop'unu `useAuth`'a taşıma, middleware, `RequireAuth`, ürün yönetimi için korumalı endpoint'ler |
 | 22–23 | Deploy: frontend + backend, environment variable'lar, production'da CORS |
 
 Sonraya kalanlar: sepet (`localStorage`), toast / error boundary, Vitest, README ve ekran görüntüleri.
